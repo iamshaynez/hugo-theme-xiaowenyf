@@ -49,7 +49,7 @@
   --measure:       40rem;     /* 正文最佳行长 ~640px */
   --measure-wide:  68rem;     /* 宽栏 / 首页网格 */
   --measure-full:  80rem;
-  --gutter:        clamp(1.25rem, 4vw, 2.5rem);
+  --gutter:        clamp(1rem, 4.5vw, 2.5rem);
   --header-h:      4rem;
 
   /* —— 圆角 · 阴影（克制） —— */

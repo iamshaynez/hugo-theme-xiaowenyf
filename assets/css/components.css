@@ -108,7 +108,7 @@
   background: var(--ink);
   color: var(--cream);
   padding: var(--space-6);
-  min-height: 22rem;
+  min-height: clamp(16rem, 52vw, 22rem);
   justify-content: flex-end;
   overflow: hidden;
 }
@@ -145,7 +145,7 @@
 .post-card--featured .post-card__title {
   color: var(--cream);
   font-size: clamp(1.5rem, 3vw, 2.125rem);
-  max-width: 14ch;
+  max-width: min(14ch, 100%);
 }
 
 .post-card--featured .post-card__excerpt {
@@ -527,8 +527,8 @@
 /* —— 返回顶部 —— */
 .back-top {
   position: fixed;
-  right: var(--gutter);
-  bottom: var(--space-6);
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  bottom: max(var(--space-6), calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
   width: 2.75rem;
   height: 2.75rem;
   display: flex;
@@ -578,6 +578,14 @@
   letter-spacing: var(--ls-wider);
   color: var(--ink-3);
   text-transform: uppercase;
+  min-width: 0;
+}
+
+.masthead-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .masthead-bar__red {
@@ -589,7 +597,8 @@
 .quote-panel {
   background: var(--ink);
   color: var(--cream);
-  padding: var(--space-7) var(--space-6);
+  padding: clamp(var(--space-5), 4vw, var(--space-7))
+           clamp(var(--space-4), 3.5vw, var(--space-6));
   border-radius: var(--radius);
   position: relative;
   overflow: hidden;
@@ -635,4 +644,63 @@
   background: var(--red);
   vertical-align: middle;
   margin-right: 0.75rem;
+}
+
+/* —— 组件 · 手机适配 —— */
+@media (max-width: 720px) {
+  .post-card--featured {
+    padding: var(--space-5);
+    min-height: 15rem;
+  }
+
+  .post-card--featured .post-card__index {
+    top: var(--space-4);
+    right: var(--space-4);
+    font-size: clamp(2.75rem, 16vw, 4rem);
+  }
+
+  .post-card--featured .post-card__title {
+    max-width: none;
+  }
+
+  .post-card--plain {
+    padding: var(--space-4) 0;
+  }
+
+  .post-card--list {
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+  }
+
+  .post-card--list .post-card__title {
+    max-width: none;
+  }
+
+  .post-card--list:hover {
+    transform: none; /* 触屏无 hover 位移，避免误触感 */
+  }
+
+  .quote-panel {
+    margin-block: var(--space-6);
+  }
+
+  .quote-panel::after {
+    font-size: 5.5rem;
+  }
+
+  .quote-panel__text {
+    max-width: none;
+  }
+
+  .nav-card {
+    padding: var(--space-4);
+  }
+
+  .toc {
+    padding: var(--space-4);
+  }
+
+  .btn {
+    min-height: 2.75rem;
+  }
 }

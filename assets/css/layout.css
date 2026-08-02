@@ -45,7 +45,8 @@ button {
   width: 100%;
   max-width: var(--measure-wide);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+                  max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .container--narrow {
@@ -61,6 +62,8 @@ button {
   flex: 1;
   width: 100%;
   padding-block: var(--space-7) var(--space-10);
+  /* 避免小屏横向溢出 */
+  overflow-x: clip;
 }
 
 /* —— 站点页头 —— */
@@ -89,7 +92,8 @@ button {
   height: 100%;
   max-width: var(--measure-wide);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+                  max(var(--gutter), env(safe-area-inset-right, 0px));
   gap: var(--space-5);
 }
 
@@ -245,14 +249,16 @@ button {
 .site-footer {
   background: var(--ink);
   color: var(--cream);
-  padding-block: var(--space-8) var(--space-6);
+  padding-top: var(--space-8);
+  padding-bottom: max(var(--space-6), env(safe-area-inset-bottom, 0px));
   margin-top: auto;
 }
 
 .site-footer__inner {
   max-width: var(--measure-wide);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
+                  max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .site-footer__top {
@@ -440,10 +446,9 @@ button {
   grid-column: span 4 !important;
 }
 
-/* —— 文章页 —— */
+/* —— 文章页（与首页同宽：.container = --measure-wide） —— */
 .article {
-  max-width: var(--measure);
-  margin-inline: auto;
+  width: 100%;
 }
 
 .article__header {
@@ -625,7 +630,7 @@ button {
   margin-bottom: var(--space-6);
 }
 
-/* —— 响应式 —— */
+/* —— 响应式 · 平板 —— */
 @media (max-width: 900px) {
   .post-grid > .post-card:first-child,
   .post-grid > .post-card:nth-child(2),
@@ -642,19 +647,54 @@ button {
   .site-footer__top > :first-child {
     grid-column: 1 / -1;
   }
+
+  .hero {
+    padding-bottom: var(--space-7);
+    margin-bottom: var(--space-7);
+  }
+
+  .hero__title {
+    max-width: 18ch;
+  }
 }
 
+/* —— 响应式 · 手机 —— */
 @media (max-width: 720px) {
+  :root {
+    --header-h: 3.5rem;
+    --fs-display: clamp(2.25rem, 10.5vw, 3.25rem);
+    --fs-hero: clamp(1.875rem, 7vw, 2.5rem);
+    --fs-body: 1rem;
+    --lh-body: 1.8;
+  }
+
+  .site-main {
+    padding-block: var(--space-5) var(--space-8);
+  }
+
+  .site-brand__text {
+    font-size: 1rem;
+  }
+
   .nav-toggle {
     display: inline-flex;
+    /* 扩大可点区域 */
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-inline-end: -0.25rem;
   }
 
   .site-nav {
     position: fixed;
     inset: var(--header-h) 0 auto 0;
-    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 97%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
     border-bottom: 1px solid var(--hairline);
-    padding: var(--space-4) var(--gutter) var(--space-5);
+    padding: var(--space-3)
+             max(var(--gutter), env(safe-area-inset-left, 0px))
+             var(--space-5)
+             max(var(--gutter), env(safe-area-inset-right, 0px));
     transform: translateY(-120%);
     opacity: 0;
     visibility: hidden;
@@ -662,6 +702,9 @@ button {
                 opacity var(--dur-3) var(--ease-out),
                 visibility var(--dur-3);
     box-shadow: var(--shadow);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .site-nav.is-open {
@@ -677,12 +720,64 @@ button {
   }
 
   .site-nav__link {
-    padding: 0.85rem 1rem;
-    font-size: 1rem;
+    padding: 0.95rem 1rem;
+    font-size: 1.0625rem;
+    min-height: 2.75rem;
   }
 
   .site-nav__link::after {
     display: none;
+  }
+
+  .site-nav__link.is-active {
+    background: rgba(20, 18, 16, 0.05);
+    color: var(--ink);
+  }
+
+  /* 刊头：中间 tagline 过长时隐藏，避免挤压 */
+  .masthead-bar {
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    letter-spacing: var(--ls-wide);
+  }
+
+  .masthead-bar > span:nth-child(2) {
+    display: none;
+  }
+
+  .hero {
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    gap: var(--space-5);
+  }
+
+  .hero__title {
+    max-width: none;
+  }
+
+  .hero__lead {
+    max-width: none;
+    font-size: 1.0625rem;
+  }
+
+  .hero__meta {
+    gap: var(--space-3);
+  }
+
+  .hero__meta .btn {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+  }
+
+  .section-head {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-3);
+  }
+
+  .post-grid {
+    gap: var(--space-4);
   }
 
   .post-grid > .post-card:first-child,
@@ -693,9 +788,62 @@ button {
     grid-column: span 12 !important;
   }
 
+  .article__header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+  }
+
+  .article__title {
+    max-width: none;
+  }
+
+  .article__lead {
+    max-width: none;
+  }
+
+  .article__meta-row {
+    gap: var(--space-3);
+  }
+
+  .article__body {
+    padding-top: var(--space-5);
+  }
+
+  .article__footer {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+  }
+
+  .post-nav {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .page-header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+  }
+
+  .page-header__title {
+    max-width: none;
+  }
+
+  .page-header__desc {
+    max-width: none;
+  }
+
+  .not-found {
+    padding-block: var(--space-8);
+  }
+
+  .site-footer {
+    padding-top: var(--space-7);
+  }
+
   .site-footer__top {
     grid-template-columns: 1fr;
     gap: var(--space-6);
+    padding-bottom: var(--space-6);
   }
 
   .site-footer__bottom {
@@ -703,11 +851,24 @@ button {
     align-items: flex-start;
   }
 
-  .post-nav {
-    grid-template-columns: 1fr;
+  .site-footer__desc {
+    max-width: none;
+  }
+}
+
+/* 更窄手机 */
+@media (max-width: 380px) {
+  .hero__meta {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .article__title {
-    max-width: none;
+  .hero__meta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .article__meta-row .dot {
+    display: none;
   }
 }

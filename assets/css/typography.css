@@ -124,12 +124,12 @@ h4 {
   text-transform: uppercase;
 }
 
-/* 正文流 */
+/* 正文流（与页面容器同宽，不再单独收窄） */
 .prose {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--ink);
-  max-width: var(--measure);
+  max-width: none;
 }
 
 /* 垂直节奏：先清零再叠相邻间距。
@@ -346,4 +346,44 @@ h4 {
 ::selection {
   background: var(--red);
   color: var(--cream);
+}
+
+/* 正文 · 手机 */
+@media (max-width: 720px) {
+  .prose > * + * {
+    margin-top: 1.2em;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    margin-top: 1.85em;
+    margin-bottom: 0.5em;
+  }
+
+  .prose > p:first-of-type::first-letter {
+    font-size: 2.85em;
+    margin: 0.06em 0.1em 0 0;
+  }
+
+  .prose pre {
+    padding: 1em 1rem;
+    font-size: 0.8125rem;
+    border-radius: var(--radius-sm);
+    /* 小屏代码块可横向滑动，不撑破版心 */
+    max-width: 100%;
+  }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose blockquote {
+    margin: 1.5em 0;
+    padding-left: 1em;
+    font-size: 1.0625rem;
+  }
 }
