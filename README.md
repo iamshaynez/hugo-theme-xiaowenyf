@@ -28,6 +28,7 @@
 - **全站点击动效**：涟漪、缩放、下划线扫过、卡片抬起（尊重减少动效）
 - 阅读进度条、返回顶部、响应式导航
 - 短代码：`quote` / `seal` / `divider` / `info`
+- **SEO**：description / canonical / Open Graph / Twitter Card / JSON-LD
 
 ## 快速开始
 
@@ -50,6 +51,8 @@ title = "你的站点"
   brandMark = "墨"
   heroTitle = "以留白<br>丈量文字"
   heroLead = "导语写在这里。"
+  ogImage = "/images/og-default.png"   # 默认分享图
+  # twitter = "@yourhandle"            # Twitter / X Card
 
 [menu]
   [[menu.main]]
@@ -89,8 +92,25 @@ tags: ["设计"]
 categories: ["设计手记"]
 featured: true   # 首页玄黑封面卡
 toc: true
-cover: /images/cover.jpg
+cover: /images/cover.jpg   # 正文封面，同时作 OG / Twitter 图
+# image: /images/share.jpg # 或单独指定分享图
+# images: ["/images/a.jpg"] # Hugo 惯例：取第一张
+# author: 笔名
+# robots: "noindex"        # 可选，覆盖页级索引策略
 ```
+
+## SEO 与社交分享
+
+主题会在 `<head>` 输出：
+
+| 类型 | 内容 |
+| --- | --- |
+| 基础 | `description`、`author`、`canonical`、可选 `robots` |
+| Open Graph | `og:title` / `type` / `url` / `site_name` / `locale` / `description` / `image`；文章另有 `article:*` |
+| Twitter Card | `summary` 或 `summary_large_image`（有图时） |
+| JSON-LD | 首页 `WebSite`；文章页 `BlogPosting` |
+
+分享图优先级：`images[0]` → `image` → `cover` → `params.ogImage`。
 
 ## 短代码
 

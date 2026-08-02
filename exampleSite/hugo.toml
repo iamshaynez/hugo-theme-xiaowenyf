@@ -22,6 +22,13 @@ defaultContentLanguage = "zh-cn"
   heroTitle = "以留白<br>丈量文字"
   heroLead = "阅读本该有纸页翻动时的呼吸感。玄墨用冷灰底托住玄黑字，让红只出现在最该停留的地方。"
   paginate = 9
+  # 默认社交分享图（文章可被 cover / image / images 覆盖）
+  # ogImage = "/images/og-default.png"
+  # Twitter / X 账号（带 @，用于 twitter:site）
+  # twitter = "@yourhandle"
+  # twitterCreator = "@authorhandle"
+  # 可选：全站 robots，如 "index, follow" 或 "noindex"
+  # robots = "index, follow"
 
   [params.quote]
     text = "好的版式不抢戏，却让每一行字都站得更稳。"
