@@ -132,6 +132,13 @@ h4 {
   max-width: var(--measure);
 }
 
+/* 垂直节奏：先清零再叠相邻间距。
+   注意：不要用 .prose p { margin: 0 } 这类更高特异性规则盖掉段间距。 */
+.prose > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
 .prose > * + * {
   margin-top: 1.35em;
 }
@@ -153,12 +160,11 @@ h4 {
 }
 
 .prose p {
-  margin: 0;
   orphans: 3;
   widows: 3;
 }
 
-/* 首段首字下沉（杂志感） */
+/* 首段首字下沉（杂志感；可用 class="prose no-dropcap" 关闭） */
 .prose > p:first-of-type::first-letter {
   font-size: 3.4em;
   font-weight: var(--fw-bold);
@@ -169,8 +175,25 @@ h4 {
   font-family: var(--font-serif);
 }
 
+/* 避免首字 float 溢出到下一段 */
+.prose > p:first-of-type::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
 .prose.no-dropcap > p:first-of-type::first-letter {
   all: unset;
+  float: none;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+.prose.no-dropcap > p:first-of-type::after {
+  content: none;
+  display: none;
 }
 
 .prose a {
@@ -227,7 +250,6 @@ h4 {
 
 .prose ul,
 .prose ol {
-  margin: 0;
   padding-left: 1.4em;
 }
 
