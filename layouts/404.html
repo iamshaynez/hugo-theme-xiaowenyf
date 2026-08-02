@@ -1,0 +1,15 @@
+{{ define "body-class" }}page-404{{ end }}
+
+{{ define "main" }}
+<div class="container">
+  <div class="not-found">
+    <div class="not-found__code stamp-num" aria-hidden="true">404</div>
+    <h1 class="not-found__title">这一页走丢了</h1>
+    <p class="not-found__desc lead">也许被折进了某本旧刊的夹页里。回到封面，重新翻开吧。</p>
+    <a class="btn" href="{{ "/" | relLangURL }}">
+      返回首页
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+{{ end }}

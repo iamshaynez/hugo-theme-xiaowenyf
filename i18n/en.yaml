@@ -1,0 +1,16 @@
+- id: readMore
+  translation: Read more
+- id: prevPost
+  translation: Previous
+- id: nextPost
+  translation: Next
+- id: backHome
+  translation: Back home
+- id: minutesRead
+  translation: min read
+- id: words
+  translation: words
+- id: allPosts
+  translation: All posts
+- id: tableOfContents
+  translation: Contents

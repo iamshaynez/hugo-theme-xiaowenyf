@@ -1,0 +1,7 @@
+{{/*
+  印章短代码
+  {{< seal >}}墨{{< /seal >}}
+*/}}
+<span class="seal{{ with .Get "size" }}{{ if eq . "sm" }} seal--sm{{ end }}{{ end }}" aria-hidden="true">
+  {{ .Inner | default "墨" }}
+</span>

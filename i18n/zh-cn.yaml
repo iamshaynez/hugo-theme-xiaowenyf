@@ -1,0 +1,16 @@
+- id: readMore
+  translation: 阅读全文
+- id: prevPost
+  translation: 上一篇
+- id: nextPost
+  translation: 下一篇
+- id: backHome
+  translation: 返回首页
+- id: minutesRead
+  translation: 分钟阅读
+- id: words
+  translation: 字
+- id: allPosts
+  translation: 全部文章
+- id: tableOfContents
+  translation: 目录

@@ -1,0 +1,127 @@
+# 玄墨 · xiaowenyf
+
+中文杂志感 Hugo 主题。冷灰为纸，玄黑为墨，冷漆红点睛。
+
+![色彩](https://img.shields.io/badge/ink-%23141210-141210?style=flat-square)
+![色彩](https://img.shields.io/badge/paper-%23F1F1EF-F1F1EF?style=flat-square)
+![色彩](https://img.shields.io/badge/red-%23CE1432-CE1432?style=flat-square)
+![色彩](https://img.shields.io/badge/cream-%23EDEAE3-EDEAE3?style=flat-square)
+
+## 设计宪章
+
+| 角色 | HEX | 用法 |
+| --- | --- | --- |
+| 玄黑 ink | `#141210` | 卡身 / 收边 / 主文字。**禁整页铺黑** |
+| 冷灰底 paper | `#F1F1EF` | 主底色（冷灰，非暖象牙白） |
+| 冷漆红 red | `#CE1432` | 唯一强调，面积 ≤5%，永不铺底 |
+| 奶白 cream | `#EDEAE3` | 玄黑底上的文字与金句（不用纯白） |
+
+**辅助灰阶**
+
+- 冷灰底上：次级 `#5A544C` · 三级 `#9A948C` · 发丝线 `#D8D6D1`
+- 玄黑底上：亮字 `#DCD7CE` · 注释 `#A39D93` · 暗线 `#3A3530`
+
+## 特性
+
+- 专为 **中文阅读** 优化：思源宋 + 思源黑、舒适行高、首字下沉
+- **杂志版式**：封面大卡、强反差字号、刊头、金句板、印章装饰
+- **全站点击动效**：涟漪、缩放、下划线扫过、卡片抬起（尊重减少动效）
+- 阅读进度条、返回顶部、响应式导航
+- 短代码：`quote` / `seal` / `divider` / `info`
+
+## 快速开始
+
+```bash
+# 在你的 Hugo 站点中
+git submodule add https://github.com/xiaowenz/hugo-theme-xiaowenyf.git themes/xiaowenyf
+```
+
+`hugo.toml`：
+
+```toml
+theme = "xiaowenyf"
+languageCode = "zh-CN"
+hasCJKLanguage = true
+title = "你的站点"
+
+[params]
+  tagline = "副标题"
+  description = "站点简介"
+  brandMark = "墨"
+  heroTitle = "以留白<br>丈量文字"
+  heroLead = "导语写在这里。"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 2
+```
+
+## 预览 exampleSite
+
+在主题仓库根目录：
+
+```bash
+hugo server -s exampleSite --themesDir .. --theme xiaowenyf
+```
+
+若主题文件夹名即为 `hugo-theme-xiaowenyf`，可：
+
+```bash
+cd exampleSite
+hugo server --themesDir ../.. --theme hugo-theme-xiaowenyf
+```
+
+更简单的方式：把本仓库放进某站点的 `themes/xiaowenyf`，再指向 `exampleSite` 的配置预览。
+
+## 文章 Front Matter
+
+```yaml
+title: 标题
+date: 2026-03-12
+description: 摘要
+tags: ["设计"]
+categories: ["设计手记"]
+featured: true   # 首页玄黑封面卡
+toc: true
+cover: /images/cover.jpg
+```
+
+## 短代码
+
+```markdown
+{{</* quote cite="出处" */>}}
+金句正文
+{{</* /quote */>}}
+
+{{</* seal */>}}墨{{</* /seal */>}}
+
+{{</* divider */>}}
+
+{{</* info */>}}
+版本 | 1.0
+纸色 | 冷灰
+{{</* /info */>}}
+```
+
+## 目录结构
+
+```
+assets/css/     tokens · typography · layout · components · animations
+assets/js/      涟漪 / 导航 / 进度 / 入场
+layouts/        首页 · 列表 · 文章 · 分类 · 404
+exampleSite/    可运行的示例内容
+```
+
+## 浏览器
+
+现代浏览器（支持 `color-mix`、`clamp`、CSS 网格）。自动尊重 `prefers-reduced-motion`。
+
+## License
+
+MIT

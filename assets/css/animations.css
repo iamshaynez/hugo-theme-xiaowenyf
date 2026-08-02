@@ -1,0 +1,271 @@
+/* ============================================================
+   玄墨 · Animations
+   全站点击反馈 · 入场 · 涟漪 · 页面过渡
+   ============================================================ */
+
+/* —— 涟漪容器（JS 注入 .ripple-ink） —— */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-ink {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  animation: ripple-expand var(--dur-4) var(--ease-out) forwards;
+  z-index: 2;
+}
+
+.ripple-ink--light {
+  background: var(--cream);
+  opacity: 0.22;
+}
+
+.ripple-ink--dark {
+  background: var(--ink);
+  opacity: 0.12;
+}
+
+.ripple-ink--red {
+  background: var(--red);
+  opacity: 0.2;
+}
+
+@keyframes ripple-expand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* —— 通用可点击反馈 —— */
+[data-clickable],
+a,
+button,
+.btn,
+.tag,
+.nav-card,
+.post-card,
+.pagination__link,
+.pagination__num,
+.site-nav__link,
+.site-brand,
+.back-top {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 键盘焦点环 */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* —— 页面入场 —— */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.site-main {
+  animation: fade-up var(--dur-4) var(--ease-out) both;
+}
+
+.hero__title,
+.page-header__title,
+.article__title {
+  animation: fade-up calc(var(--dur-4) + 80ms) var(--ease-out) both;
+}
+
+.hero__lead,
+.page-header__desc,
+.article__lead {
+  animation: fade-up calc(var(--dur-4) + 140ms) var(--ease-out) both;
+}
+
+/* 卡片交错入场 */
+.post-grid > .post-card {
+  animation: fade-up var(--dur-4) var(--ease-out) both;
+}
+
+.post-grid > .post-card:nth-child(1) { animation-delay: 60ms; }
+.post-grid > .post-card:nth-child(2) { animation-delay: 120ms; }
+.post-grid > .post-card:nth-child(3) { animation-delay: 180ms; }
+.post-grid > .post-card:nth-child(4) { animation-delay: 240ms; }
+.post-grid > .post-card:nth-child(5) { animation-delay: 300ms; }
+.post-grid > .post-card:nth-child(6) { animation-delay: 360ms; }
+.post-grid > .post-card:nth-child(7) { animation-delay: 420ms; }
+.post-grid > .post-card:nth-child(8) { animation-delay: 480ms; }
+.post-grid > .post-card:nth-child(9) { animation-delay: 540ms; }
+
+/* 列表卡 */
+.post-list > .post-card--list {
+  animation: fade-up var(--dur-4) var(--ease-out) both;
+}
+
+.post-list > .post-card--list:nth-child(1) { animation-delay: 40ms; }
+.post-list > .post-card--list:nth-child(2) { animation-delay: 90ms; }
+.post-list > .post-card--list:nth-child(3) { animation-delay: 140ms; }
+.post-list > .post-card--list:nth-child(4) { animation-delay: 190ms; }
+.post-list > .post-card--list:nth-child(5) { animation-delay: 240ms; }
+.post-list > .post-card--list:nth-child(6) { animation-delay: 290ms; }
+
+/* —— 链接下划线扫过 —— */
+.link-underline {
+  background-image: linear-gradient(var(--red), var(--red));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size var(--dur-3) var(--ease-out),
+              color var(--dur-2) var(--ease-out);
+}
+
+.link-underline:hover {
+  background-size: 100% 1.5px;
+  color: var(--red);
+}
+
+/* —— 按下缩放工具类 —— */
+.pressable {
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* —— 悬停抬起 —— */
+.lift {
+  transition: transform var(--dur-3) var(--ease-out),
+              box-shadow var(--dur-3) var(--ease-out);
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.lift:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow-sm);
+}
+
+/* —— 红点脉冲（装饰） —— */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.35); opacity: 0.7; }
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse-dot 2.2s var(--ease-in-out) infinite;
+}
+
+/* —— 滚动显现（JS 加 .is-inview） —— */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-4) var(--ease-out),
+              transform var(--dur-4) var(--ease-out);
+}
+
+.reveal.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+
+/* —— 菜单遮罩 —— */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-3) var(--ease-out),
+              visibility var(--dur-3);
+  z-index: 90;
+}
+
+.nav-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* —— 页面切换闪白（可选增强） —— */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+body.is-loaded .site-main {
+  animation-name: page-enter, fade-up;
+}
+
+/* —— 减少动效 —— */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ripple-ink {
+    display: none;
+  }
+}

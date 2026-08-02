@@ -1,0 +1,42 @@
+{{ define "body-class" }}page-list{{ end }}
+
+{{ define "main" }}
+<div class="container">
+
+  <header class="page-header">
+    <div class="masthead-bar">
+      <span><span class="masthead-bar__red">LIST</span></span>
+      <span>{{ .Section | default "archive" }}</span>
+      <span>{{ len .Pages }} 篇</span>
+    </div>
+    <h1 class="page-header__title display">{{ .Title }}</h1>
+    {{ with .Description | default .Content }}
+      {{/* 若有 _index.md 正文，用 summary 风格展示 */}}
+    {{ end }}
+    {{ with .Params.description }}
+      <p class="page-header__desc">{{ . }}</p>
+    {{ else }}
+      {{ with .Content }}
+        {{ if lt (len .) 400 }}
+          <div class="page-header__desc">{{ . }}</div>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </header>
+
+  {{ $paginator := .Paginate (.Pages.ByDate.Reverse) (.Site.Params.paginate | default 9) }}
+
+  <div class="post-grid post-grid--uniform">
+    {{ range $i, $p := $paginator.Pages }}
+      {{ partial "post-card.html" (dict
+        "context" $p
+        "style" "plain"
+        "index" (add $i 1)
+      ) }}
+    {{ end }}
+  </div>
+
+  {{ partial "pagination.html" . }}
+
+</div>
+{{ end }}

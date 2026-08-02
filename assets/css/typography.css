@@ -1,0 +1,327 @@
+/* ============================================================
+   玄墨 · Typography
+   中文杂志感：衬线正文 + 无衬线 UI · 字号强反差
+   ============================================================ */
+
+:root {
+  /* 衬线：标题 / 正文 / 金句 —— 杂志质感 */
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC",
+                "SimSun", "STSong", "Georgia", "Times New Roman", serif;
+  /* 无衬线：导航 / 元信息 / 按钮 */
+  --font-sans:  "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
+                Arial, sans-serif;
+  /* 等宽：代码 */
+  --font-mono:  "JetBrains Mono", "SF Mono", "Fira Code", "Consolas",
+                "Liberation Mono", monospace;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "palt" 1;
+}
+
+body {
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  background: var(--bg);
+  letter-spacing: 0.01em;
+}
+
+/* —— 标题 —— */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-wrap: balance;
+  margin: 0;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.01em; }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+h4 {
+  font-size: 1.0625rem;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  text-transform: none;
+}
+
+/* 杂志大标题 */
+.display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-title {
+  font-size: var(--fs-hero);
+  font-weight: var(--fw-bold);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+/* 导语 / 摘要 */
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  color: var(--ink-2);
+  font-weight: var(--fw-regular);
+}
+
+/* 元信息：日期、分类、阅读时间 —— 无衬线小号 */
+.meta,
+.meta-text {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wider);
+  color: var(--ink-3);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* 印章数字 */
+.stamp-num {
+  font-family: var(--font-serif);
+  font-size: var(--fs-stamp);
+  font-weight: var(--fw-bold);
+  line-height: 0.85;
+  letter-spacing: var(--ls-tight);
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 金句 / 引用大字 */
+.pullquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* 章节编号 */
+.section-index {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-stamp);
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+/* 正文流 */
+.prose {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: 1.35em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.prose h1 + *,
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+
+.prose p {
+  margin: 0;
+  orphans: 3;
+  widows: 3;
+}
+
+/* 首段首字下沉（杂志感） */
+.prose > p:first-of-type::first-letter {
+  font-size: 3.4em;
+  font-weight: var(--fw-bold);
+  float: left;
+  line-height: 0.85;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+
+.prose.no-dropcap > p:first-of-type::first-letter {
+  all: unset;
+}
+
+.prose a {
+  color: var(--ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--red), var(--red));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1.5px;
+  transition: background-size var(--dur-2) var(--ease-out),
+              color var(--dur-2) var(--ease-out);
+}
+
+.prose a:hover {
+  color: var(--red);
+  background-size: 100% 100%;
+}
+
+.prose a:active {
+  color: var(--red);
+}
+
+.prose strong {
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose blockquote {
+  margin: 2em 0;
+  padding: 0 0 0 1.25em;
+  border-left: 2px solid var(--red);
+  color: var(--ink-2);
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose blockquote cite {
+  display: block;
+  margin-top: 0.75em;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-style: normal;
+  letter-spacing: var(--ls-wide);
+  color: var(--ink-3);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--red);
+}
+
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--hairline);
+  margin: 2.5em 0;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.prose figure {
+  margin: 2em 0;
+}
+
+.prose figcaption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  letter-spacing: var(--ls-wide);
+  margin-top: 0.75em;
+  text-align: center;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(20, 18, 16, 0.05);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  background: var(--ink);
+  color: var(--cream-2);
+  padding: 1.25em 1.4em;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 1.75em 0;
+}
+
+.prose pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  margin: 1.75em 0;
+}
+
+.prose th,
+.prose td {
+  padding: 0.7em 0.9em;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.prose th {
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-wide);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.prose td {
+  color: var(--ink-2);
+}
+
+/* 选中文本 */
+::selection {
+  background: var(--red);
+  color: var(--cream);
+}

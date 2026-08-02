@@ -1,0 +1,10 @@
+{{/*
+  金句短代码
+  {{< quote cite="作者" >}}文句{{< /quote >}}
+*/}}
+<aside class="quote-panel reveal">
+  <p class="quote-panel__text">{{ .Inner | markdownify }}</p>
+  {{ with .Get "cite" }}
+    <cite class="quote-panel__cite">{{ . }}</cite>
+  {{ end }}
+</aside>

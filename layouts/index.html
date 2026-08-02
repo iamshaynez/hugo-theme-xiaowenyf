@@ -1,0 +1,110 @@
+{{ define "body-class" }}page-home{{ end }}
+
+{{ define "main" }}
+<div class="container">
+
+  {{/* —— 刊头 —— */}}
+  <div class="masthead-bar reveal">
+    <span><span class="masthead-bar__red">VOL.</span> {{ now.Format "2006" }}</span>
+    <span>{{ .Site.Params.tagline | default "中文杂志感 · 冷灰与玄墨" }}</span>
+    <span>{{ now.Format "01 / 02" }}</span>
+  </div>
+
+  {{/* —— 英雄区 —— */}}
+  <section class="hero">
+    <div>
+      <div class="hero__eyebrow">
+        <span class="hero__eyebrow-line" aria-hidden="true"></span>
+        <span class="section-index">{{ .Site.Params.heroEyebrow | default "本期开篇" }}</span>
+      </div>
+      <h1 class="hero__title display">
+        {{ with .Site.Params.heroTitle }}
+          {{ . | safeHTML }}
+        {{ else }}
+          以留白<br>丈量文字
+        {{ end }}
+      </h1>
+      <p class="hero__lead lead">
+        {{ .Site.Params.heroLead | default .Site.Params.description | default "冷灰为纸，玄黑为墨，冷漆红只作点睛。一部写给中文阅读的杂志风主题。" }}
+      </p>
+      <div class="hero__meta">
+        <a class="btn" href="{{ "posts/" | relLangURL }}">
+          阅读文章
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="{{ "about/" | relLangURL }}">关于本刊</a>
+      </div>
+    </div>
+  </section>
+
+  {{/* —— 文章网格 —— */}}
+  {{ $pages := where .Site.RegularPages "Section" "posts" }}
+  {{ if not $pages }}
+    {{ $pages = .Site.RegularPages }}
+  {{ end }}
+  {{ $pages = $pages.ByDate.Reverse }}
+
+  {{ if $pages }}
+  <section>
+    <div class="section-head reveal">
+      <div class="section-head__title">
+        <span class="section-index">01</span>
+        <h2>目录</h2>
+      </div>
+      <a class="section-head__more" href="{{ "posts/" | relLangURL }}">
+        全部文章 <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="post-grid">
+      {{ range $i, $p := first 6 $pages }}
+        {{ partial "post-card.html" (dict
+          "context" $p
+          "style" (cond (eq $i 0) "featured" "plain")
+          "index" (add $i 1)
+          "featured" (eq $i 0)
+        ) }}
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* —— 金句板 —— */}}
+  {{ with .Site.Params.quote }}
+  <aside class="quote-panel reveal" style="margin-top: var(--space-9);">
+    <p class="quote-panel__text">{{ .text }}</p>
+    {{ with .cite }}
+      <cite class="quote-panel__cite">{{ . }}</cite>
+    {{ end }}
+  </aside>
+  {{ else }}
+  <aside class="quote-panel reveal" style="margin-top: var(--space-9);">
+    <p class="quote-panel__text">设计不是装饰，而是让阅读本身成为一件值得停留的事。</p>
+    <cite class="quote-panel__cite">玄墨 · 编辑手记</cite>
+  </aside>
+  {{ end }}
+
+  {{/* —— 最新列表 —— */}}
+  {{ $more := after 6 $pages }}
+  {{ if $more }}
+  <section style="margin-top: var(--space-9);">
+    <div class="section-head reveal">
+      <div class="section-head__title">
+        <span class="section-index">02</span>
+        <h2>续刊</h2>
+      </div>
+    </div>
+    <div class="post-list">
+      {{ range $i, $p := first 6 $more }}
+        {{ partial "post-card.html" (dict
+          "context" $p
+          "style" "list"
+          "index" (add $i 7)
+        ) }}
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+{{ end }}

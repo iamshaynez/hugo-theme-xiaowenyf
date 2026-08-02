@@ -1,0 +1,86 @@
+{{ define "body-class" }}page-single{{ end }}
+
+{{ define "main" }}
+<article class="container container--narrow article">
+
+  <header class="article__header">
+    <div class="article__eyebrow">
+      <span class="hero__eyebrow-line" aria-hidden="true"></span>
+      {{ with .Params.categories }}
+        <span class="section-index">{{ index . 0 }}</span>
+      {{ else }}
+        <span class="section-index">{{ .Section }}</span>
+      {{ end }}
+    </div>
+
+    <h1 class="article__title">{{ .Title }}</h1>
+
+    {{ with .Description }}
+      <p class="article__lead lead">{{ . }}</p>
+    {{ end }}
+
+    <div class="article__meta-row meta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{ .Date.Format "2006.01.02" }}
+      </time>
+      <span class="dot" aria-hidden="true"></span>
+      <span>{{ math.Max 1 .ReadingTime }} 分钟阅读</span>
+      {{ with .Params.author }}
+        <span class="dot" aria-hidden="true"></span>
+        <span>{{ . }}</span>
+      {{ end }}
+      {{ with .WordCount }}
+        <span class="dot" aria-hidden="true"></span>
+        <span>{{ . }} 字</span>
+      {{ end }}
+    </div>
+  </header>
+
+  {{ with .Params.cover }}
+    <figure class="reveal" style="margin-bottom: var(--space-7);">
+      <img src="{{ . | relURL }}" alt="{{ $.Title }}" style="width:100%;border-radius:var(--radius);">
+    </figure>
+  {{ end }}
+
+  {{ if .Params.toc }}
+    <aside class="toc reveal">
+      <div class="toc__title">目录</div>
+      {{ .TableOfContents }}
+    </aside>
+  {{ end }}
+
+  <div class="article__body prose">
+    {{ .Content }}
+  </div>
+
+  <footer class="article__footer">
+    {{ with .Params.tags }}
+      <ul class="tag-list">
+        {{ range . }}
+          <li>
+            <a class="tag" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">{{ . }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+
+    <nav class="post-nav" aria-label="文章导航">
+      {{ with .PrevInSection }}
+        <a class="nav-card" href="{{ .RelPermalink }}">
+          <span class="nav-card__label">← 上一篇</span>
+          <span class="nav-card__title">{{ .Title }}</span>
+        </a>
+      {{ else }}
+        <div></div>
+      {{ end }}
+      {{ with .NextInSection }}
+        <a class="nav-card nav-card--next" href="{{ .RelPermalink }}">
+          <span class="nav-card__label">下一篇 →</span>
+          <span class="nav-card__title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  </footer>
+
+</article>
+{{ end }}

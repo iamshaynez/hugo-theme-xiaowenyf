@@ -1,0 +1,25 @@
+{{ define "body-class" }}page-terms{{ end }}
+
+{{ define "main" }}
+<div class="container container--narrow">
+  <header class="page-header">
+    <div class="masthead-bar">
+      <span><span class="masthead-bar__red">INDEX</span></span>
+      <span>{{ .Title }}</span>
+      <span>{{ len .Data.Terms }}</span>
+    </div>
+    <h1 class="page-header__title display">{{ .Title }}</h1>
+  </header>
+
+  <ul class="tag-list" style="gap: var(--space-3);">
+    {{ range .Data.Terms.ByCount }}
+      <li>
+        <a class="tag" href="{{ .Page.RelPermalink }}" style="font-size: var(--fs-sm); padding: 0.55rem 1rem;">
+          {{ .Page.Title }}
+          <span style="color: var(--red); margin-left: 0.35rem;">{{ .Count }}</span>
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

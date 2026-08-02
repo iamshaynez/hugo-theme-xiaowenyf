@@ -1,0 +1,65 @@
+baseURL = "https://example.org/"
+languageCode = "zh-CN"
+title = "玄墨"
+theme = "xiaowenyf"
+# 本地开发时：将主题放在 themes/xiaowenyf，或从仓库根目录：
+# hugo server -s exampleSite --themesDir ../..
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 120
+defaultContentLanguage = "zh-cn"
+
+[pagination]
+  pagerSize = 9
+
+[params]
+  tagline = "中文杂志感 · 冷灰与玄墨"
+  description = "冷灰为纸，玄黑为墨，冷漆红只作点睛。一部写给中文阅读的杂志风主题。"
+  brandMark = "墨"
+  author = "玄墨编辑部"
+  footerDesc = "以杂志的版式重新想象博客：强反差字号、克制的红色点睛、每一次点击都有回应。"
+  heroEyebrow = "本期开篇"
+  heroTitle = "以留白<br>丈量文字"
+  heroLead = "阅读本该有纸页翻动时的呼吸感。玄墨用冷灰底托住玄黑字，让红只出现在最该停留的地方。"
+  paginate = 9
+
+  [params.quote]
+    text = "好的版式不抢戏，却让每一行字都站得更稳。"
+    cite = "玄墨 · 设计手记"
+
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/xiaowenz/hugo-theme-xiaowenyf"
+  [[params.social]]
+    name = "RSS"
+    url = "/index.xml"
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 3
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    lineNos = false
+    noClasses = true
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]

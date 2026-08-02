@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div>
+        <div class="site-footer__brand">{{ .Site.Title }}</div>
+        {{ with .Site.Params.footerDesc | default .Site.Params.description }}
+          <p class="site-footer__desc">{{ . }}</p>
+        {{ end }}
+      </div>
+
+      <div>
+        <div class="site-footer__col-title">导航</div>
+        <ul class="site-footer__links">
+          {{ range .Site.Menus.main }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div>
+        <div class="site-footer__col-title">社交</div>
+        <ul class="site-footer__links">
+          {{ range .Site.Params.social }}
+            <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></li>
+          {{ end }}
+          {{ if not .Site.Params.social }}
+            <li><a href="{{ "/index.xml" | relURL }}">RSS</a></li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>
+        © {{ now.Year }} {{ .Site.Title }}
+        {{ with .Site.Params.author }} · {{ . }}{{ end }}
+      </span>
+      <span>
+        以 <span class="site-footer__red">冷漆红</span> 点睛 · 玄墨主题
+      </span>
+    </div>
+  </div>
+</footer>

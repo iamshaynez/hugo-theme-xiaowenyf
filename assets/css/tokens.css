@@ -1,0 +1,111 @@
+/* ============================================================
+   玄墨 · Design Tokens
+   四支主色 + 辅助灰阶 · 禁止整页铺黑 · 红只点睛 ≤5%
+   ============================================================ */
+
+:root {
+  /* —— 主色 —— */
+  --ink:        #141210;   /* 玄黑：卡身 / 收边 / 主文字 */
+  --paper:      #F1F1EF;   /* 冷灰底：主背景 · 非暖象牙白 */
+  --red:        #CE1432;   /* 冷漆红：唯一强调 · 永不铺底 */
+  --cream:      #EDEAE3;   /* 奶白：玄黑底上的文字与金句 */
+
+  /* —— 冷灰底上的灰阶 —— */
+  --ink-2:      #5A544C;   /* 正文次级 */
+  --ink-3:      #9A948C;   /* 三级 / 元信息 */
+  --hairline:   #D8D6D1;   /* 发丝线 */
+
+  /* —— 玄黑底上的灰阶 —— */
+  --cream-2:    #DCD7CE;   /* 亮字 */
+  --cream-3:    #A39D93;   /* 注释 */
+  --ink-line:   #3A3530;   /* 暗线 */
+
+  /* —— 语义别名 —— */
+  --bg:             var(--paper);
+  --fg:             var(--ink);
+  --fg-muted:       var(--ink-2);
+  --fg-faint:       var(--ink-3);
+  --border:         var(--hairline);
+  --accent:         var(--red);
+  --surface-ink:    var(--ink);
+  --on-ink:         var(--cream);
+  --on-ink-muted:   var(--cream-2);
+  --on-ink-faint:   var(--cream-3);
+  --on-ink-border:  var(--ink-line);
+
+  /* —— 间距（杂志留白） —— */
+  --space-1:  0.25rem;   /* 4 */
+  --space-2:  0.5rem;    /* 8 */
+  --space-3:  0.75rem;   /* 12 */
+  --space-4:  1rem;      /* 16 */
+  --space-5:  1.5rem;    /* 24 */
+  --space-6:  2rem;      /* 32 */
+  --space-7:  3rem;      /* 48 */
+  --space-8:  4rem;      /* 64 */
+  --space-9:  6rem;      /* 96 */
+  --space-10: 8rem;      /* 128 */
+
+  /* —— 版心 —— */
+  --measure:       40rem;     /* 正文最佳行长 ~640px */
+  --measure-wide:  68rem;     /* 宽栏 / 首页网格 */
+  --measure-full:  80rem;
+  --gutter:        clamp(1.25rem, 4vw, 2.5rem);
+  --header-h:      4rem;
+
+  /* —— 圆角 · 阴影（克制） —— */
+  --radius-sm:  2px;
+  --radius:     4px;
+  --radius-lg:  8px;
+  --shadow-sm:  0 1px 2px rgba(20, 18, 16, 0.04);
+  --shadow:     0 8px 24px rgba(20, 18, 16, 0.06);
+  --shadow-lg:  0 20px 48px rgba(20, 18, 16, 0.10);
+
+  /* —— 动效 —— */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 380ms;
+  --dur-4: 560ms;
+
+  /* —— 字号阶梯（强反差） —— */
+  --fs-display: clamp(3.25rem, 9vw, 6.5rem);
+  --fs-hero:    clamp(2.25rem, 5.5vw, 3.75rem);
+  --fs-h1:      clamp(1.875rem, 3.5vw, 2.75rem);
+  --fs-h2:      clamp(1.375rem, 2.2vw, 1.75rem);
+  --fs-h3:      1.25rem;
+  --fs-lead:    clamp(1.125rem, 1.6vw, 1.3125rem);
+  --fs-body:    1.0625rem;
+  --fs-sm:      0.875rem;
+  --fs-xs:      0.75rem;
+  --fs-stamp:   clamp(4rem, 12vw, 9rem);  /* 印章大数字 */
+
+  /* —— 行高 —— */
+  --lh-tight:  1.15;
+  --lh-snug:   1.35;
+  --lh-body:   1.85;   /* 中文阅读舒适 */
+  --lh-loose:  2.0;
+
+  /* —— 字重 —— */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-bold:    700;
+
+  /* —— 字距 —— */
+  --ls-tight:  -0.02em;
+  --ls-normal: 0;
+  --ls-wide:   0.08em;
+  --ls-wider:  0.18em;
+  --ls-stamp:  0.28em;
+}
+
+/* 尊重减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

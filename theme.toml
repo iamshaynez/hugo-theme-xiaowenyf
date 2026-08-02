@@ -1,0 +1,13 @@
+name = "xiaowenyf"
+license = "MIT"
+licenselink = "https://github.com/xiaowenz/hugo-theme-xiaowenyf/blob/main/LICENSE"
+description = "玄墨 · 中文杂志感 Hugo 主题。冷灰底、玄黑字、冷漆红点睛，优雅反差与全站点击动效。"
+homepage = "https://github.com/xiaowenz/hugo-theme-xiaowenyf"
+demosite = "https://xiaowenz.github.io/hugo-theme-xiaowenyf"
+tags = ["blog", "magazine", "chinese", "minimal", "responsive", "typography"]
+features = ["chinese-typography", "magazine-layout", "click-animations", "dark-accent", "responsive"]
+min_version = "0.120.0"
+
+[author]
+  name = "xiaowenz"
+  homepage = "https://github.com/xiaowenz"

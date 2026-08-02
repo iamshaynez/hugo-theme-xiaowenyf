@@ -1,0 +1,21 @@
+{{/*
+  信息条
+  {{< info >}}
+  label1 | value1
+  label2 | value2
+  {{< /info >}}
+*/}}
+<div class="info-bar reveal">
+  {{ range split .Inner "\n" }}
+    {{ $line := trim . " \r\t" }}
+    {{ if $line }}
+      {{ $parts := split $line "|" }}
+      {{ if ge (len $parts) 2 }}
+        <div class="info-bar__item">
+          <span class="info-bar__label">{{ index $parts 0 | strings.TrimSpace }}</span>
+          <span class="info-bar__value">{{ index $parts 1 | strings.TrimSpace }}</span>
+        </div>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+</div>
