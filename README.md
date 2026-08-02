@@ -48,10 +48,10 @@ title = "你的站点"
 [params]
   tagline = "副标题"
   description = "站点简介"
-  brandMark = "墨"
+  brandMark = "墨"                     # 分享图印章字
   heroTitle = "以留白<br>丈量文字"
   heroLead = "导语写在这里。"
-  ogImage = "/images/og-default.png"   # 默认分享图
+  ogImage = "auto"                     # auto=按站点信息动态渲染；或填固定图路径
   # twitter = "@yourhandle"            # Twitter / X Card
 
 [menu]
@@ -110,8 +110,19 @@ cover: /images/cover.jpg   # 正文封面，同时作 OG / Twitter 图
 | Twitter Card | `summary` 或 `summary_large_image`（有图时） |
 | JSON-LD | 首页 `WebSite`；文章页 `BlogPosting` |
 
-分享图优先级：`images[0]` → `image` → `cover` → `params.ogImage`。
+分享图优先级：`images[0]` → `image` → `cover` → 固定 `params.ogImage` → **动态渲染** → 兜底 `/images/og-default.png`。
 
+**动态分享图**（`ogImage = "auto"`，默认）：构建时用 Hugo `images.Text` 把站点信息叠到杂志风底图上。
+
+| 区域 | 来源 |
+| --- | --- |
+| 主标题 | 首页用 `title`；文章用文章标题 |
+| 副行 | 首页用 `params.tagline`；文章用站点名 |
+| 说明 | `description` / 摘要 |
+| 印章 | `params.brandMark`（缺省取站点名首字） |
+| 眉题 | `params.ogEyebrow` 或 `params.heroEyebrow` |
+
+字体优先 `assets/fonts/og-serif.ttf` / `og-sans.ttf`，否则按 `params.ogFontSerif` / `ogFontSans` 或 jsDelivr 上的 Noto SC 子集远程拉取（首次构建需联网，之后有缓存）。有图时 Twitter Card 为 `summary_large_image`。
 ## 短代码
 
 ```markdown

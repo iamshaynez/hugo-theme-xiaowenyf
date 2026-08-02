@@ -1,0 +1,151 @@
+{{/*
+  动态生成 Open Graph / Twitter 分享图（1200×630 PNG）。
+
+  数据来源（站点配置 / 页面）：
+    - 首页：Site.Title · params.tagline · params.description · params.brandMark
+    - 文章：.Title · Site.Title · description/summary · brandMark
+    - 可选：params.ogEyebrow / params.heroEyebrow
+
+  字体：
+    1. assets/fonts/og-serif.ttf|otf 、og-sans.ttf|otf（站点或主题本地覆盖）
+    2. params.ogFontSerif / ogFontSans（远程 URL）
+    3. jsDelivr 上的 Noto Serif/Sans SC 子集（需构建时联网，Hugo 会缓存）
+
+  注意：Hugo 的 return 只能出现一次且必须在模板末尾。
+  返回：image Resource；失败返回空字符串。
+*/}}
+
+{{- $result := "" -}}
+{{- $base := resources.Get "images/og-base.png" -}}
+
+{{- if $base -}}
+
+  {{- /* —— 字体 —— */ -}}
+  {{- $fontSerif := false -}}
+  {{- $fontSans := false -}}
+
+  {{- with resources.Get "fonts/og-serif.ttf" }}{{ $fontSerif = . }}{{ end -}}
+  {{- if not $fontSerif }}{{ with resources.Get "fonts/og-serif.otf" }}{{ $fontSerif = . }}{{ end }}{{ end -}}
+  {{- with resources.Get "fonts/og-sans.ttf" }}{{ $fontSans = . }}{{ end -}}
+  {{- if not $fontSans }}{{ with resources.Get "fonts/og-sans.otf" }}{{ $fontSans = . }}{{ end }}{{ end -}}
+
+  {{- $serifURL := .Site.Params.ogFontSerif | default "https://cdn.jsdelivr.net/fontsource/fonts/noto-serif-sc@5.2.5/chinese-simplified-700-normal.ttf" -}}
+  {{- $sansURL := .Site.Params.ogFontSans | default "https://cdn.jsdelivr.net/fontsource/fonts/noto-sans-sc@5.2.5/chinese-simplified-400-normal.ttf" -}}
+
+  {{- if not $fontSerif -}}
+    {{- with try (resources.GetRemote $serifURL) -}}
+      {{- with .Err -}}
+        {{- warnf "xiaowenyf og-image: serif font download failed: %s" . -}}
+      {{- else with .Value -}}
+        {{- $fontSerif = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $fontSans -}}
+    {{- with try (resources.GetRemote $sansURL) -}}
+      {{- with .Err -}}
+        {{- warnf "xiaowenyf og-image: sans font download failed: %s" . -}}
+      {{- else with .Value -}}
+        {{- $fontSans = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if and (not $fontSans) $fontSerif }}{{ $fontSans = $fontSerif }}{{ end -}}
+  {{- if and (not $fontSerif) $fontSans }}{{ $fontSerif = $fontSans }}{{ end -}}
+
+  {{- /* —— 文案 —— */ -}}
+  {{- $siteTitle := .Site.Title | plainify -}}
+  {{- $tagline := .Site.Params.tagline | default "" | plainify -}}
+  {{- $siteDesc := .Site.Params.description | default "" | plainify -}}
+  {{- $brand := .Site.Params.brandMark | default "" | plainify -}}
+  {{- if not $brand -}}
+    {{- $brand = substr $siteTitle 0 1 -}}
+  {{- end -}}
+  {{- $eyebrow := .Site.Params.ogEyebrow | default .Site.Params.heroEyebrow | default "BLOG" | plainify -}}
+  {{- $year := now.Format "2006" -}}
+
+  {{- $displayTitle := $siteTitle -}}
+  {{- $sub := $tagline -}}
+  {{- $footer := $siteDesc -}}
+
+  {{- if and .IsPage (not .IsHome) -}}
+    {{- $displayTitle = .Title | plainify -}}
+    {{- $sub = $siteTitle -}}
+    {{- $footer = .Description | default .Summary | default $siteDesc | plainify -}}
+  {{- else if not .IsHome -}}
+    {{- with .Title }}{{ $displayTitle = . | plainify }}{{ end -}}
+    {{- $sub = $tagline | default $siteTitle -}}
+  {{- end -}}
+
+  {{- $displayTitle = $displayTitle | truncate 22 -}}
+  {{- $sub = $sub | truncate 28 -}}
+  {{- $footer = $footer | truncate 36 -}}
+  {{- $taglineRight := $tagline | default $siteTitle | truncate 22 -}}
+  {{- $eyebrow = $eyebrow | truncate 16 -}}
+  {{- $brand = $brand | truncate 2 -}}
+
+  {{- $titleSize := 100 -}}
+  {{- $titleLen := len $displayTitle -}}
+  {{- if gt $titleLen 18 -}}
+    {{- $titleSize = 64 -}}
+  {{- else if gt $titleLen 10 -}}
+    {{- $titleSize = 80 -}}
+  {{- end -}}
+
+  {{- /* —— 叠字 —— */ -}}
+  {{- $filters := slice -}}
+
+  {{- $optsVol := dict "color" "#CE1432" "size" 20 "x" 80 "y" 62 "alignx" "left" "aligny" "top" -}}
+  {{- if $fontSans }}{{ $optsVol = merge $optsVol (dict "font" $fontSans) }}{{ end -}}
+  {{- $filters = $filters | append (images.Text "VOL." $optsVol) -}}
+
+  {{- $optsYear := dict "color" "#5A544C" "size" 20 "x" 138 "y" 62 "alignx" "left" "aligny" "top" -}}
+  {{- if $fontSans }}{{ $optsYear = merge $optsYear (dict "font" $fontSans) }}{{ end -}}
+  {{- $filters = $filters | append (images.Text $year $optsYear) -}}
+
+  {{- with $taglineRight -}}
+    {{- $optsTR := dict "color" "#5A544C" "size" 20 "x" 1120 "y" 62 "alignx" "right" "aligny" "top" -}}
+    {{- if $fontSans }}{{ $optsTR = merge $optsTR (dict "font" $fontSans) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsTR) -}}
+  {{- end -}}
+
+  {{- with $eyebrow -}}
+    {{- $optsEb := dict "color" "#5A544C" "size" 18 "x" 126 "y" 154 "alignx" "left" "aligny" "top" -}}
+    {{- if $fontSans }}{{ $optsEb = merge $optsEb (dict "font" $fontSans) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsEb) -}}
+  {{- end -}}
+
+  {{- with $displayTitle -}}
+    {{- $optsTitle := dict "color" "#141210" "size" $titleSize "x" 88 "y" 200 "alignx" "left" "aligny" "top" "linespacing" 12 -}}
+    {{- if $fontSerif }}{{ $optsTitle = merge $optsTitle (dict "font" $fontSerif) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsTitle) -}}
+  {{- end -}}
+
+  {{- with $sub -}}
+    {{- $optsSub := dict "color" "#141210" "size" 30 "x" 88 "y" 348 "alignx" "left" "aligny" "top" -}}
+    {{- if $fontSerif }}{{ $optsSub = merge $optsSub (dict "font" $fontSerif) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsSub) -}}
+  {{- end -}}
+
+  {{- with $footer -}}
+    {{- $optsFt := dict "color" "#5A544C" "size" 24 "x" 88 "y" 444 "alignx" "left" "aligny" "top" -}}
+    {{- if $fontSans }}{{ $optsFt = merge $optsFt (dict "font" $fontSans) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsFt) -}}
+  {{- end -}}
+
+  {{- with $brand -}}
+    {{- $optsMark := dict "color" "#EDEAE3" "size" 72 "x" 1024 "y" 236 "alignx" "center" "aligny" "center" -}}
+    {{- if $fontSerif }}{{ $optsMark = merge $optsMark (dict "font" $fontSerif) }}{{ end -}}
+    {{- $filters = $filters | append (images.Text . $optsMark) -}}
+  {{- end -}}
+
+  {{- $img := $base | images.Filter $filters -}}
+  {{- $slug := $displayTitle | plainify | anchorize | default "home" -}}
+  {{- if gt (len $slug) 40 }}{{ $slug = substr $slug 0 40 }}{{ end -}}
+  {{- $target := printf "images/og/%s.png" $slug -}}
+  {{- $result = $img | resources.Copy $target -}}
+
+{{- end -}}
+
+{{- return $result -}}

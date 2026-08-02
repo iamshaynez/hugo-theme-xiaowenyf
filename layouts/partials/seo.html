@@ -1,6 +1,11 @@
 {{/*
   SEO · Open Graph · Twitter Card · JSON-LD
-  图片优先级：params.images[0] → params.image → params.cover → site.params.ogImage
+
+  分享图优先级：
+    1. params.images[0] / params.image / params.cover（页面级）
+    2. site.params.ogImage（非 "auto" 时的静态/远程图）
+    3. 动态渲染（站点名、副标题、印章字等 → images.Text）
+    4. 主题兜底 /images/og-default.png
 */}}
 
 {{- $isHome := .IsHome -}}
@@ -10,6 +15,12 @@
 {{- $author := .Params.author | default .Site.Params.author -}}
 
 {{- /* —— 社交分享图 —— */ -}}
+{{- $imageURL := "" -}}
+{{- $imageW := 0 -}}
+{{- $imageH := 0 -}}
+{{- $imageAlt := $title -}}
+
+{{- /* 1) 页面显式图片 */ -}}
 {{- $image := "" -}}
 {{- with .Params.images -}}
   {{- if reflect.IsSlice . -}}
@@ -20,15 +31,46 @@
 {{- end -}}
 {{- if not $image }}{{ with .Params.image }}{{ $image = . }}{{ end }}{{ end -}}
 {{- if not $image }}{{ with .Params.cover }}{{ $image = . }}{{ end }}{{ end -}}
-{{- if not $image }}{{ with .Site.Params.ogImage }}{{ $image = . }}{{ end }}{{ end -}}
 
-{{- $imageURL := "" -}}
 {{- if $image -}}
   {{- if or (hasPrefix $image "http://") (hasPrefix $image "https://") -}}
     {{- $imageURL = $image -}}
   {{- else -}}
     {{- $imageURL = $image | absURL -}}
   {{- end -}}
+{{- end -}}
+
+{{- /* 2) 站点静态 ogImage（"auto" 表示走动态） */ -}}
+{{- if not $imageURL -}}
+  {{- $og := .Site.Params.ogImage | default "auto" -}}
+  {{- if and $og (ne $og "auto") -}}
+    {{- if or (hasPrefix $og "http://") (hasPrefix $og "https://") -}}
+      {{- $imageURL = $og -}}
+    {{- else -}}
+      {{- $imageURL = $og | absURL -}}
+    {{- end -}}
+    {{- if strings.HasSuffix $og "og-default.png" -}}
+      {{- $imageW = 1200 -}}
+      {{- $imageH = 630 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 3) 动态生成 */ -}}
+{{- if not $imageURL -}}
+  {{- $dyn := partial "og-image.html" . -}}
+  {{- with $dyn -}}
+    {{- $imageURL = .Permalink -}}
+    {{- $imageW = .Width -}}
+    {{- $imageH = .Height -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 4) 静态兜底 */ -}}
+{{- if not $imageURL -}}
+  {{- $imageURL = "/images/og-default.png" | absURL -}}
+  {{- $imageW = 1200 -}}
+  {{- $imageH = 630 -}}
 {{- end -}}
 
 {{- /* —— 基础 SEO —— */ -}}
@@ -56,7 +98,11 @@
 {{ end }}
 {{ with $imageURL }}
 <meta property="og:image" content="{{ . }}">
-<meta property="og:image:alt" content="{{ $title }}">
+<meta property="og:image:alt" content="{{ $imageAlt }}">
+{{- if and $imageW $imageH }}
+<meta property="og:image:width" content="{{ $imageW }}">
+<meta property="og:image:height" content="{{ $imageH }}">
+{{- end }}
 {{ end }}
 
 {{- if $isArticle }}
@@ -87,7 +133,7 @@
 {{ end }}
 {{ with $imageURL }}
 <meta name="twitter:image" content="{{ . }}">
-<meta name="twitter:image:alt" content="{{ $title }}">
+<meta name="twitter:image:alt" content="{{ $imageAlt }}">
 {{ end }}
 {{ with .Site.Params.twitter }}
 <meta name="twitter:site" content="{{ . }}">
@@ -109,6 +155,7 @@
   {{- with $author }}
     {{- $ld = merge $ld (dict "publisher" (dict "@type" "Person" "name" .)) -}}
   {{- end -}}
+  {{- with $imageURL }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- else if $isArticle -}}
   {{- $ld := dict

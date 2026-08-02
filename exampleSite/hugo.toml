@@ -22,8 +22,15 @@ defaultContentLanguage = "zh-cn"
   heroTitle = "以留白<br>丈量文字"
   heroLead = "阅读本该有纸页翻动时的呼吸感。玄墨用冷灰底托住玄黑字，让红只出现在最该停留的地方。"
   paginate = 9
-  # 默认社交分享图（文章可被 cover / image / images 覆盖）
-  # ogImage = "/images/og-default.png"
+  # 社交分享图：
+  #   "auto"（默认）→ 用站点 title / tagline / brandMark / description 动态渲染
+  #   "/images/xxx.png" 或完整 URL → 固定图
+  # 文章页可用 cover / image / images 覆盖
+  ogImage = "auto"
+  # 可选：本地字体 assets/fonts/og-serif.ttf，或远程：
+  # ogFontSerif = "https://..."
+  # ogFontSans  = "https://..."
+  # ogEyebrow   = "本期开篇"
   # Twitter / X 账号（带 @，用于 twitter:site）
   # twitter = "@yourhandle"
   # twitterCreator = "@authorhandle"
