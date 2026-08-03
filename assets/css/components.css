@@ -289,7 +289,8 @@
 
 .post-card--list .post-card__title {
   font-size: var(--fs-h2);
-  max-width: 20ch;
+  /* 标题占满列表行宽，长标题不再提前折行 */
+  max-width: none;
 }
 
 .post-card--list:hover {
