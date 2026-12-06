@@ -11,8 +11,9 @@
     <h1 class="page-header__title display">{{ .Title }}</h1>
   </header>
 
+  {{ $paginator := .Paginate (.Pages.ByDate.Reverse) (.Site.Params.paginate | default 9) }}
   <div class="post-list">
-    {{ range $i, $p := .Pages.ByDate.Reverse }}
+    {{ range $i, $p := $paginator.Pages }}
       {{ partial "post-card.html" (dict
         "context" $p
         "style" "list"
@@ -20,5 +21,6 @@
       ) }}
     {{ end }}
   </div>
+  {{ partial "pagination.html" . }}
 </div>
 {{ end }}

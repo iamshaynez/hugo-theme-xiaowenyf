@@ -20,14 +20,22 @@
     {{ end }}
 
     <div class="article__meta-row meta">
-      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-        {{ .Date.Format "2006.01.02" }}
-      </time>
-      <span class="dot" aria-hidden="true"></span>
-      <span>{{ math.Max 1 .ReadingTime }} 分钟阅读</span>
-      {{ with .Params.author }}
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+          {{ .Date.Format "2006.01.02" }}
+        </time>
         <span class="dot" aria-hidden="true"></span>
-        <span>{{ . }}</span>
+      {{ end }}
+      <span>{{ math.Max 1 .ReadingTime }} 分钟阅读</span>
+      {{ $author := .Params.author | default .Site.Params.author }}
+      {{ with $author }}
+        <span class="dot" aria-hidden="true"></span>
+        {{ $authorURL := $.Params.authorURL | default $.Site.Params.authorURL }}
+        {{ if $authorURL }}
+          <a href="{{ $authorURL | relURL }}" rel="author">{{ . }}</a>
+        {{ else }}
+          <span>{{ . }}</span>
+        {{ end }}
       {{ end }}
       {{ with .WordCount }}
         <span class="dot" aria-hidden="true"></span>
@@ -54,6 +62,23 @@
   </div>
 
   <footer class="article__footer">
+    {{ if eq .Section "posts" }}
+      {{ $related := .Site.RegularPages.Related . | first 3 }}
+      {{ with $related }}
+        <section class="related-posts" aria-labelledby="related-posts-title">
+          <h2 id="related-posts-title">继续阅读</h2>
+          <div class="related-posts__grid">
+            {{ range . }}
+              <a class="related-post" href="{{ .RelPermalink }}">
+                <span class="related-post__date">{{ .Date.Format "2006.01.02" }}</span>
+                <span class="related-post__title">{{ .Title }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    {{ end }}
+
     {{ with .Params.tags }}
       <ul class="tag-list">
         {{ range . }}

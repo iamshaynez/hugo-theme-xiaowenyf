@@ -9,10 +9,17 @@
 */}}
 
 {{- $isHome := .IsHome -}}
-{{- $isArticle := and .IsPage (not $isHome) -}}
-{{- $title := cond $isHome .Site.Title .Title -}}
+{{- $isArticle := and .IsPage (ne .Type "page") (not $isHome) -}}
+{{- $meta := partial "page-meta.html" . -}}
+{{- $title := $meta.title -}}
 {{- $description := .Description | default .Summary | default .Site.Params.description | plainify | truncate 160 -}}
 {{- $author := .Params.author | default .Site.Params.author -}}
+{{- $authorURL := .Params.authorURL | default .Site.Params.authorURL -}}
+{{- $language := .Site.Language.Lang | default "zh-CN" -}}
+{{- $robots := .Params.robots | default .Site.Params.robots -}}
+{{- if and (not $robots) (eq .Kind "term") (lt (len .Pages) 2) -}}
+  {{- $robots = "noindex,follow" -}}
+{{- end -}}
 
 {{- /* —— 社交分享图 —— */ -}}
 {{- $imageURL := "" -}}
@@ -80,16 +87,16 @@
 {{ with $author }}
 <meta name="author" content="{{ . }}">
 {{ end }}
-{{ with .Params.robots | default .Site.Params.robots }}
+{{ with $robots }}
 <meta name="robots" content="{{ . }}">
 {{ end }}
 
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $meta.canonicalURL }}">
 
 {{- /* —— Open Graph —— */ -}}
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ $meta.canonicalURL }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 {{- $locale := .Site.Language.Locale | default .Site.Language.Lang | default "zh-CN" -}}
 <meta property="og:locale" content="{{ replace $locale "-" "_" }}">
@@ -105,7 +112,7 @@
 {{- end }}
 {{ end }}
 
-{{- if $isArticle }}
+{{- if and $isArticle (not .Date.IsZero) }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{ if not .Lastmod.IsZero }}
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
@@ -148,8 +155,9 @@
     "@context" "https://schema.org"
     "@type" "WebSite"
     "name" .Site.Title
-    "url" .Permalink
+    "url" $meta.canonicalURL
     "description" $description
+    "inLanguage" $language
   -}}
   {{- with .Site.Params.tagline }}{{ $ld = merge $ld (dict "alternateName" .) }}{{ end -}}
   {{- with $author }}
@@ -163,22 +171,36 @@
     "@type" "BlogPosting"
     "headline" .Title
     "url" .Permalink
-    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
-    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $meta.canonicalURL)
     "description" $description
+    "inLanguage" $language
   -}}
+  {{- if not .Date.IsZero -}}
+    {{- $ld = merge $ld (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
   {{- if not .Lastmod.IsZero -}}
     {{- $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
   {{- end -}}
   {{- with $author -}}
-    {{- $ld = merge $ld (dict "author" (dict "@type" "Person" "name" .)) -}}
+    {{- $person := dict "@type" "Person" "name" . -}}
+    {{- with $authorURL }}{{ $person = merge $person (dict "url" (. | absURL)) }}{{ end -}}
+    {{- $ld = merge $ld (dict "author" $person) -}}
   {{- end -}}
-  {{- $ld = merge $ld (dict "publisher" (dict "@type" "Organization" "name" $.Site.Title)) -}}
   {{- with $imageURL -}}
     {{- $ld = merge $ld (dict "image" (slice .)) -}}
   {{- end -}}
   {{- with .Params.tags -}}
     {{- $ld = merge $ld (dict "keywords" (delimit . ", ")) -}}
   {{- end -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsPage -}}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "WebPage"
+    "name" $title
+    "url" $meta.canonicalURL
+    "description" $description
+    "inLanguage" $language
+  -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- end -}}

@@ -1,0 +1,29 @@
+{{ define "body-class" }}page-archive{{ end }}
+
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <div class="masthead-bar">
+      <span><span class="masthead-bar__red">ARCHIVE</span></span>
+      <span>按时间阅读</span>
+    </div>
+    <h1 class="page-header__title display">{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-header__desc">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ range $posts.GroupByDate "2006" }}
+    <section class="archive-year" aria-labelledby="archive-{{ .Key }}">
+      <h2 class="archive-year__title" id="archive-{{ .Key }}">{{ .Key }}</h2>
+      <ol class="archive-year__list">
+        {{ range .Pages }}
+          <li class="archive-entry">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

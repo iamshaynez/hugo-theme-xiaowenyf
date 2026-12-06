@@ -608,6 +608,49 @@ button {
 }
 
 /* —— 404 —— */
+.archive-year {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.archive-year__title {
+  font-size: var(--fs-h1);
+  line-height: 1;
+}
+
+.archive-year__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-entry {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.archive-entry time {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-wide);
+  color: var(--ink-3);
+}
+
+.archive-entry a {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+}
+
+.archive-entry a:hover {
+  color: var(--red);
+}
+
 .not-found {
   text-align: center;
   padding-block: var(--space-10);
@@ -832,6 +875,12 @@ button {
 
   .not-found {
     padding-block: var(--space-8);
+  }
+
+  .archive-year {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-7);
   }
 
   .site-footer {

@@ -37,6 +37,37 @@
     </div>
   </section>
 
+  {{/* —— 主题入口 —— */}}
+  {{ with .Site.Params.topicLinks }}
+  <section class="topic-hubs" aria-labelledby="topic-hubs-title">
+    <div class="section-head reveal">
+      <div class="section-head__title">
+        <span class="section-index">01</span>
+        <h2 id="topic-hubs-title">沿主题阅读</h2>
+      </div>
+      <a class="section-head__more" href="{{ "archive/" | relLangURL }}">
+        全部归档 <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <nav aria-label="精选主题">
+      <ul class="topic-links">
+        {{ range . }}
+          {{ $topic := . }}
+          {{ $term := $.Site.GetPage (printf "/tags/%s" .tag) }}
+          {{ with $term }}
+            <li>
+              <a class="topic-link" href="{{ .RelPermalink }}">
+                <span>{{ $topic.title }}</span>
+                <span class="topic-link__count">{{ len .Pages }} 篇 →</span>
+              </a>
+            </li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </nav>
+  </section>
+  {{ end }}
+
   {{/* —— 文章网格 —— */}}
   {{ $pages := where .Site.RegularPages "Section" "posts" }}
   {{ if not $pages }}
@@ -48,7 +79,7 @@
   <section>
     <div class="section-head reveal">
       <div class="section-head__title">
-        <span class="section-index">01</span>
+        <span class="section-index">02</span>
         <h2>目录</h2>
       </div>
       <a class="section-head__more" href="{{ "posts/" | relLangURL }}">
@@ -90,7 +121,7 @@
   <section style="margin-top: var(--space-9);">
     <div class="section-head reveal">
       <div class="section-head__title">
-        <span class="section-index">02</span>
+        <span class="section-index">03</span>
         <h2>续刊</h2>
       </div>
     </div>

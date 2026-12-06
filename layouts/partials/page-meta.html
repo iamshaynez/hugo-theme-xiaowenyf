@@ -1,0 +1,13 @@
+{{- $title := cond .IsHome .Site.Title .Title -}}
+{{- $canonicalURL := .Permalink -}}
+
+{{- /* Initialize pagination before <head> so all list metadata uses the same sequence. */ -}}
+{{- if or (eq .Kind "section") (eq .Kind "term") -}}
+  {{- $paginator := .Paginate (.Pages.ByDate.Reverse) (.Site.Params.paginate | default 9) -}}
+  {{- $canonicalURL = $paginator.URL | absURL -}}
+  {{- if gt $paginator.PageNumber 1 -}}
+    {{- $title = printf "%s · 第 %d 页" $title $paginator.PageNumber -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "title" $title "canonicalURL" $canonicalURL) -}}
